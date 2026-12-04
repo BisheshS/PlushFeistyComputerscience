@@ -6,8 +6,13 @@ import SiteFooter from '../SiteFooter'
 import type { LegalDoc } from '../../lib/flipLegal'
 import { gsap, useGSAP, MQ } from '../../lib/motion'
 
-// Shared layout for the Flip Privacy Policy and Terms of Use (Flip brand).
-const LegalPage = ({ doc, description }: { doc: LegalDoc; description: string }) => {
+/** Which app a legal page belongs to. Defaults to Flip. */
+export type LegalApp = { name: string; href: string; mark: string; privacyHref: string; termsHref: string }
+
+const FLIP_APP: LegalApp = { name: 'Flip', href: '/flip', mark: 'FLIP', privacyHref: '/flip/privacy', termsHref: '/flip/terms' }
+
+// Shared layout for app Privacy Policies and Terms of Use (Flip style). Used by Flip and Last Seen.
+const LegalPage = ({ doc, description, app = FLIP_APP }: { doc: LegalDoc; description: string; app?: LegalApp }) => {
   const root = useRef<HTMLDivElement>(null)
 
   useGSAP(
@@ -28,18 +33,18 @@ const LegalPage = ({ doc, description }: { doc: LegalDoc; description: string })
   return (
     <div className={styles.container} ref={root}>
       <Head>
-        <title>{`${doc.title} | Flip | puchka`}</title>
+        <title>{`${doc.title} | ${app.name} | puchka`}</title>
         <meta name="description" content={description} />
         <meta name="theme-color" content="#0a0a0c" />
       </Head>
 
       <span className={styles.readBar} data-readbar aria-hidden="true" />
 
-      <nav className={styles.nav} aria-label="Flip">
-        <Link href="/flip" className={styles.back}>
-          <span aria-hidden="true">&larr;</span> Flip
+      <nav className={styles.nav} aria-label={app.name}>
+        <Link href={app.href} className={styles.back}>
+          <span aria-hidden="true">&larr;</span> {app.name}
         </Link>
-        <span className={styles.navMark} aria-hidden="true">FLIP</span>
+        <span className={styles.navMark} aria-hidden="true">{app.mark}</span>
         <span />
       </nav>
 
@@ -59,7 +64,7 @@ const LegalPage = ({ doc, description }: { doc: LegalDoc; description: string })
         </article>
       </main>
 
-      <SiteFooter flip />
+      <SiteFooter legal={{ privacy: app.privacyHref, terms: app.termsHref }} />
     </div>
   )
 }
