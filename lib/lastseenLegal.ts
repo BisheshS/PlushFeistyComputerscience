@@ -1,4 +1,4 @@
-// Last Seen (iOS game by puchka) Privacy Policy and Terms of Use.
+// Detective Chat (iOS game by puchka) Privacy Policy and Terms of Use.
 // Every data fact here was checked against the app code in ~/Projects/lastseen-app (2026-12-01):
 // LastSeen/Analytics/Analytics.swift, LastSeen/Monetization/StoreModel.swift + StoreCatalog.swift,
 // LastSeen/Player/PlayerProfile.swift, LastSeen/Features/Home/SettingsView.swift, project.yml.
@@ -9,7 +9,7 @@ import { LASTSEEN_SUPPORT_EMAIL } from './lastseen'
 export const lastseenPrivacy: LegalDoc = {
   title: "Privacy Policy",
   lastUpdated: "Last updated: 1 December 2026",
-  intro: "Last Seen is a murder-mystery game told as a text chat. It has no account and no sign-in, and it shows no ads. Your progress stays on your iPhone. The app sends a small amount of anonymous data to two services: RevenueCat, for purchases, and TelemetryDeck, for anonymous usage counts. This page lists exactly what they get.",
+  intro: "Detective Chat is a murder-mystery game told as a text chat. It has no account and no sign-in, and it shows no ads. Your progress stays on your iPhone. The app sends a small amount of anonymous data to two services: RevenueCat, for purchases, and TelemetryDeck, for anonymous usage counts. This page lists exactly what they get.",
   sections: [
     {
       heading: "NO ACCOUNT, NO NAME SENT",
@@ -21,14 +21,14 @@ export const lastseenPrivacy: LegalDoc = {
     {
       heading: "WHAT'S STORED ON YOUR IPHONE",
       body: [
-        "Last Seen saves these on this device only, in the app's private storage: your detective name and play mode (Easy, Normal or Hard); your progress in each case (messages read, puzzles solved, tries, hints and time); your Daily Quick Case results and day streak; your Training Room drills and streak; your case-hint balance; and your settings (reading speed, haptics).",
+        "Detective Chat saves these on this device only, in the app's private storage: your detective name and play mode (Easy, Normal or Hard); your progress in each case (messages read, puzzles solved, tries, hints and time); your Daily Quick Case results and day streak; your Training Room drills and streak; your case-hint balance; and your settings (reading speed, haptics).",
         "Nobody else, including us, can see this data. If you back up your iPhone to iCloud or a computer, Apple includes app data like this in that backup, under your control and Apple's backup terms.",
       ],
     },
     {
       heading: "PURCHASES (REVENUECAT)",
       body: [
-        "Last Seen Pro and hint packs are bought through Apple. Apple handles your payment; we never see your card or Apple ID.",
+        "Detective Chat Pro and hint packs are bought through Apple. Apple handles your payment; we never see your card or Apple ID.",
         "The app uses RevenueCat (revenuecat.com) to check what you bought and to restore purchases. RevenueCat receives: a random, anonymous app user ID that RevenueCat creates; your device identifier for vendors (IDFV, an ID Apple gives each developer, not the advertising ID); your App Store country; and your purchase and subscription history and status from Apple.",
         "This data is not linked to your name or contact details, and it is not used for ads or tracking. We use it to unlock Pro and to see how many people subscribe. RevenueCat's privacy policy is at https://www.revenuecat.com/privacy.",
       ],
@@ -45,7 +45,7 @@ export const lastseenPrivacy: LegalDoc = {
     {
       heading: "NO ADS, NO TRACKING",
       body: [
-        "Last Seen has no ads and no advertising SDKs. It doesn't use the advertising identifier (IDFA), it doesn't ask for permission to track you, and it doesn't track you across other companies' apps or websites. We don't sell or share your data with data brokers.",
+        "Detective Chat has no ads and no advertising SDKs. It doesn't use the advertising identifier (IDFA), it doesn't ask for permission to track you, and it doesn't track you across other companies' apps or websites. We don't sell or share your data with data brokers.",
         "Apart from RevenueCat and TelemetryDeck, the app contains no third-party code that sends data.",
       ],
     },
@@ -71,7 +71,7 @@ export const lastseenPrivacy: LegalDoc = {
     {
       heading: "CHILDREN",
       body: [
-        "Last Seen contains fictional murder themes and isn't directed at children under 13. We don't knowingly collect personal data from anyone, including children.",
+        "Detective Chat contains fictional murder themes and isn't directed at children under 13. We don't knowingly collect personal data from anyone, including children.",
       ],
     },
     {
@@ -83,7 +83,7 @@ export const lastseenPrivacy: LegalDoc = {
     {
       heading: "CONTACT",
       body: [
-        `Questions? Email ${LASTSEEN_SUPPORT_EMAIL}. Last Seen is made by puchka.`,
+        `Questions? Email ${LASTSEEN_SUPPORT_EMAIL}. Detective Chat is made by puchka.`,
       ],
     },
   ],
@@ -92,26 +92,26 @@ export const lastseenPrivacy: LegalDoc = {
 export const lastseenTerms: LegalDoc = {
   title: "Terms of Use",
   lastUpdated: "Last updated: 1 December 2026",
-  intro: "These terms cover your use of Last Seen, a game by puchka. By using the app you agree to them. They sit on top of Apple's Standard Licensed Application End User License Agreement (https://www.apple.com/legal/internet-services/itunes/dev/stdeula/), which also applies. If the two disagree, these terms apply only where the law allows.",
+  intro: "These terms cover your use of Detective Chat, a game by puchka. By using the app you agree to them. They sit on top of Apple's Standard Licensed Application End User License Agreement (https://www.apple.com/legal/internet-services/itunes/dev/stdeula/), which also applies. If the two disagree, these terms apply only where the law allows.",
   sections: [
     {
       heading: "IT'S FICTION",
       body: [
-        "Last Seen is a work of fiction. The cases, people, places, messages and events are made up. Any likeness to real people or events is by chance.",
+        "Detective Chat is a work of fiction. The cases, people, places, messages and events are made up. Any likeness to real people or events is by chance.",
         "The game contains fictional murder themes, deaths, lies and crimes, told through text messages and puzzles. It isn't meant for young children.",
-        "The puzzles are for fun. Last Seen is a game, not a test or a training course, and we make no claim that it changes your intelligence or any other ability.",
+        "The puzzles are for fun. Detective Chat is a game, not a test or a training course, and we make no claim that it changes your intelligence or any other ability.",
       ],
     },
     {
       heading: "WHAT'S FREE",
       body: [
-        "Last Seen is free to download. Free play includes Case 01, the Daily Quick Case every day, the Training Room, Easy and Normal modes, and 3 free case hints. Hints in the Training Room are always free.",
+        "Detective Chat is free to download. Free play includes Case 01, the Daily Quick Case every day, the Training Room, Easy and Normal modes, and 3 free case hints. Hints in the Training Room are always free.",
       ],
     },
     {
-      heading: "LAST SEEN PRO SUBSCRIPTIONS",
+      heading: "DETECTIVE CHAT PRO SUBSCRIPTIONS",
       body: [
-        "Last Seen Pro unlocks every case, unlimited case hints, Hard mode and the Daily Quick Case archive. It is available as a yearly subscription ($29.99 a year) or a monthly subscription ($4.99 a month). These are US prices; prices may vary by country and currency, and the app and the App Store always show your local price before you buy.",
+        "Detective Chat Pro unlocks every case, unlimited case hints, Hard mode and the Daily Quick Case archive. It is available as a yearly subscription ($29.99 a year) or a monthly subscription ($4.99 a month). These are US prices; prices may vary by country and currency, and the app and the App Store always show your local price before you buy.",
         "Payment is charged to your Apple Account when you confirm the purchase. A subscription renews automatically unless you cancel it at least 24 hours before the end of the current period. Your account is charged for renewal within the 24 hours before the current period ends.",
         "Manage or cancel any time in Settings › Apple Account › Subscriptions, or from Settings › Manage subscription in the app. Cancelling stops the next renewal; you keep Pro until the end of the period you paid for.",
         "To get Pro back on a new iPhone, use Settings › Restore Purchases with the same Apple Account.",
@@ -139,7 +139,7 @@ export const lastseenTerms: LegalDoc = {
     {
       heading: "FAIR USE",
       body: [
-        "You may use Last Seen for your own personal, non-commercial play. Don't copy, resell, reverse-engineer or misuse the app, or get around its purchases. You may share your result texts and screenshots of your own play. The Last Seen name, cases, art, writing and design belong to puchka.",
+        "You may use Detective Chat for your own personal, non-commercial play. Don't copy, resell, reverse-engineer or misuse the app, or get around its purchases. You may share your result texts and screenshots of your own play. The Detective Chat name, cases, art, writing and design belong to puchka.",
       ],
     },
     {
@@ -151,13 +151,13 @@ export const lastseenTerms: LegalDoc = {
     {
       heading: "NO WARRANTY; LIMITATION OF LIABILITY",
       body: [
-        "Last Seen is provided \"as is\". To the extent the law allows, we don't guarantee it will be error-free or always available, and we aren't liable for any loss or damage arising from your use of the app. Nothing here limits rights you have under consumer law that can't be excluded.",
+        "Detective Chat is provided \"as is\". To the extent the law allows, we don't guarantee it will be error-free or always available, and we aren't liable for any loss or damage arising from your use of the app. Nothing here limits rights you have under consumer law that can't be excluded.",
       ],
     },
     {
       heading: "CHANGES TO THESE TERMS",
       body: [
-        "We may update these terms; the new version will appear here with a new date. Continuing to use Last Seen means you accept them.",
+        "We may update these terms; the new version will appear here with a new date. Continuing to use Detective Chat means you accept them.",
       ],
     },
     {

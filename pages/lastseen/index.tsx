@@ -58,19 +58,19 @@ const LastSeenPage: NextPage = () => {
   return (
     <div className={styles.container} ref={root}>
       <Head>
-        <title>Last Seen | puchka</title>
+        <title>Detective Chat | puchka</title>
         <meta
           name="description"
-          content="Last Seen is a murder-mystery game told as a text chat. Solve each case with hands-on logic puzzles. A free Daily Quick Case every day, and Last Seen Pro for every case. Pricing, support, privacy and terms."
+          content="Detective Chat is a murder-mystery game told as a text chat. Solve each case with hands-on logic puzzles. A free Daily Quick Case every day, and Detective Chat Pro for every case. Pricing, support, privacy and terms."
         />
         <meta name="theme-color" content="#0a0a0c" />
       </Head>
 
-      <nav className={styles.nav} aria-label="Last Seen">
+      <nav className={styles.nav} aria-label="Detective Chat">
         <Link href="/" className={styles.back}>
           <span aria-hidden="true">&larr;</span> puchka
         </Link>
-        <span className={styles.navMark} aria-hidden="true">LAST SEEN</span>
+        <span className={styles.navMark} aria-hidden="true">DETECTIVE CHAT</span>
         {LASTSEEN_IS_LIVE ? (
           <a
             className={`${styles.soon} ${styles.storeLink}`}
@@ -96,7 +96,7 @@ const LastSeenPage: NextPage = () => {
           <div className={styles.heroGrid}>
             <div>
               <h1 className={styles.title}>
-                <span className="sr-only">Last Seen. A murder mystery in your messages.</span>
+                <span className="sr-only">Detective Chat. A murder mystery in your messages.</span>
                 <span aria-hidden="true">
                   <span className={styles.lineMask}><span data-line>Last</span></span>
                   <span className={styles.lineMask}><span data-line className={styles.hot}>seen</span></span>
@@ -149,7 +149,7 @@ const LastSeenPage: NextPage = () => {
 
         {/* ---------- Pricing ---------- */}
         <section className={styles.section} aria-labelledby="pricing-title">
-          <h2 id="pricing-title" className={styles.h2} data-reveal>Last Seen Pro</h2>
+          <h2 id="pricing-title" className={styles.h2} data-reveal>Detective Chat Pro</h2>
           <p className={styles.body} data-reveal>
             The prices below are US prices. Prices may vary by country, and the App Store shows the price in your local
             currency before you buy. There is no free trial: Case 01 is free to play in full.
@@ -207,7 +207,7 @@ const LastSeenPage: NextPage = () => {
             <strong>Manage or cancel a subscription:</strong> Settings &rsaquo; Apple Account &rsaquo; Subscriptions.
           </p>
           <p className={styles.body}>
-            <strong>Restore a purchase:</strong> Last Seen &rsaquo; Settings &rsaquo; Restore Purchases.
+            <strong>Restore a purchase:</strong> Detective Chat &rsaquo; Settings &rsaquo; Restore Purchases.
           </p>
 
           <div className={styles.rows}>
@@ -223,7 +223,7 @@ const LastSeenPage: NextPage = () => {
         </section>
 
         {/* ---------- Outro ---------- */}
-        <section className={styles.outro} aria-label="Last Seen">
+        <section className={styles.outro} aria-label="Detective Chat">
           <p className={styles.outroWord} aria-hidden="true">
             <span className={styles.hot}>WHO</span> <span className={styles.arrow}>→</span>{' '}
             <span className={styles.cool}>DID IT?</span>
