@@ -8,8 +8,8 @@ import { LASTSEEN_SUPPORT_EMAIL } from './lastseen'
 
 export const lastseenPrivacy: LegalDoc = {
   title: "Privacy Policy",
-  lastUpdated: "Last updated: 1 December 2026",
-  intro: "Detective Chat is a murder-mystery game told as a text chat. It has no account and no sign-in, and it shows no ads. Your progress stays on your iPhone. The app sends a small amount of anonymous data to two services: RevenueCat, for purchases, and TelemetryDeck, for anonymous usage counts. This page lists exactly what they get.",
+  lastUpdated: "Last updated: 23 December 2026",
+  intro: "Detective Chat is a murder-mystery game told as a text chat. It has no account and no sign-in, and it shows no ads. Your progress stays on your iPhone. The app sends a small amount of anonymous data to two services: RevenueCat, for purchases, and TelemetryDeck, for anonymous usage counts. If you turn on Game Center leaderboards in Settings, your times and scores also go to Apple's Game Center. This page lists exactly what each one gets.",
   sections: [
     {
       heading: "NO ACCOUNT, NO NAME SENT",
@@ -29,7 +29,7 @@ export const lastseenPrivacy: LegalDoc = {
       heading: "PURCHASES (REVENUECAT)",
       body: [
         "Detective Chat Pro and hint packs are bought through Apple. Apple handles your payment; we never see your card or Apple ID.",
-        "The app uses RevenueCat (revenuecat.com) to check what you bought and to restore purchases. RevenueCat receives: a random, anonymous app user ID that RevenueCat creates; your device identifier for vendors (IDFV, an ID Apple gives each developer, not the advertising ID); your App Store country; and your purchase and subscription history and status from Apple.",
+        "The app uses RevenueCat (revenuecat.com) to check what you bought and to restore purchases. RevenueCat receives: a random, anonymous app user ID that RevenueCat creates; your device identifier for vendors (IDFV, an ID Apple gives each developer, not the advertising ID); your App Store country; your purchase and subscription history and status from Apple; and when one of our Pro screens is shown, and why it opened.",
         "This data is not linked to your name or contact details, and it is not used for ads or tracking. We use it to unlock Pro and to see how many people subscribe. RevenueCat's privacy policy is at https://www.revenuecat.com/privacy.",
       ],
     },
@@ -37,9 +37,16 @@ export const lastseenPrivacy: LegalDoc = {
       heading: "ANONYMOUS USAGE COUNTS (TELEMETRYDECK)",
       body: [
         "To learn which puzzles are too hard and where people stop, the app sends anonymous usage signals to TelemetryDeck (telemetrydeck.com), a privacy-focused analytics service.",
-        "The signals are: app opened; onboarding steps and the play mode you choose or change; case started and finished (case, time, hints used, rank); puzzle opened and solved (puzzle, case, tries, whether a hint was used, time); hint used; Training drill done (drill and level); Daily Quick Case opened, solved and shared (number, level, tries, time, streak); share button tapped; paywall shown and closed (and why it opened); purchase started, done, cancelled or failed (which product); and Restore Purchases tapped. Each signal also carries the paywall version you saw, so we can compare paywall designs.",
+        "The signals are: app opened; onboarding steps and the play mode you choose or change; case started and finished (case, time, hints used, rank); puzzle opened and solved (puzzle, case, tries, whether a hint was used, time); hint used; Training drill done (drill and level); Daily Quick Case opened, solved and shared (number, level, tries, time, streak); share button tapped; paywall shown and closed (and why it opened); the preview of the next case shown, continued or closed (which case); Evidence Locker puzzle opened and solved (number, level, type, tries, time); when the app asks Apple to show its rating prompt; purchase started, done, cancelled or failed (which product); and Restore Purchases tapped. Each signal also carries the paywall version you saw, so we can compare paywall designs.",
         "TelemetryDeck's code also adds technical details to each signal: app version and build, iPhone model, iOS version, language, region and time zone, display and accessibility settings, and a random session ID.",
         "The signals never contain your detective name or anything you type. Instead of a name, the app sends an anonymous ID: your IDFV, hashed (scrambled one way) on your iPhone. TelemetryDeck hashes it again with a secret key on its server, so the result can't be turned back into your device ID. TelemetryDeck says it never stores IP addresses and doesn't use data for advertising, tracking or profiling. TelemetryDeck's privacy policy is at https://telemetrydeck.com/privacy.",
+      ],
+    },
+    {
+      heading: "GAME CENTER (OPTIONAL)",
+      body: [
+        "Leaderboards are off until you turn them on in Settings. If you do, the app sends your puzzle times and scores to Apple's Game Center under your own Game Center name, and other players can see them. Your detective name is never sent.",
+        "You can turn this off again in the app's Settings. Apple keeps scores that were already sent, under your Game Center account and Apple's privacy policy at https://www.apple.com/legal/privacy/.",
       ],
     },
     {
