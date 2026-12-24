@@ -1,46 +1,47 @@
 import type { NextPage } from 'next'
 import Head from 'next/head'
 import Link from 'next/link'
-import { useRef, type CSSProperties } from 'react'
-import styles from '../../styles/Flip.module.css'
+import { Cormorant_Garamond } from 'next/font/google'
+import { useRef } from 'react'
+import styles from '../../styles/Detective.module.css'
 import SiteFooter from '../../components/SiteFooter'
-import Magnetic from '../../components/Magnetic'
-import { gsap, useGSAP, useTilt, MQ } from '../../lib/motion'
+import { gsap, useGSAP, MQ } from '../../lib/motion'
 import {
   LASTSEEN_APP_STORE_URL,
-  LASTSEEN_IS_LIVE,
   LASTSEEN_PRIVACY_PATH,
   LASTSEEN_SUPPORT_EMAIL,
   LASTSEEN_TERMS_PATH,
 } from '../../lib/lastseen'
 
-const order = (i: number) => ({ '--i': i } as CSSProperties)
+// Same title type as the App Store pictures.
+const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['500', '600'], style: ['normal', 'italic'], display: 'swap' })
 
-// Honest copy only: no IQ or "smarter" claims, no ratings, no made-up numbers.
-const steps = [
-  { title: 'A stranger texts you', text: 'Someone is missing or dead, and they need a detective. The case plays out as a chat.' },
-  { title: 'Solve the evidence', text: 'Every clue is a hands-on logic puzzle: draw a lock pattern, fill a grid, line up a shoe print, spot what changed.' },
-  { title: 'Name who did it', text: 'Put the facts together and fill in the final deduction. The game only tells you how many you got right.' },
+// Copy rules (owner): never say what is free, paid or Pro. No IQ or "smarter" claims, no ratings, no counts of
+// cases or puzzles, no answers and no culprit.
+const puzzles = [
+  'Draw the pattern that opens a phone',
+  'Fill a sudoku whose row is a password',
+  'Find what changed between two photos',
+  'Match a muddy shoe print to a sole',
+  'Decode a diary with a cipher wheel',
+  'Catch the two messages that can’t both be true',
 ]
 
-const free = [
-  'Case 01, the whole case',
-  'A new Daily Quick Case every day, in Easy, Medium and Hard',
-  'The Training Room: daily logic drills',
-  'Easy and Normal modes, 3 free case hints',
+const cases = [
+  { n: '01', title: 'The Cellar Door', line: 'Theo was three years sober. Why was there alcohol and a sleeping pill in his blood?', alt: 'Cellar stairs with a pool of light at the bottom' },
+  { n: '02', title: 'The Cat in the Window', line: 'A woman “moved to Lyon” nine days ago. Her cat is still fed every night.', alt: 'A cat on the sill of a lit window' },
+  { n: '03', title: 'The 11:40 Ferry', line: 'A man drove onto the last ferry. Nobody got off with him.', alt: 'A ferry light far out on dark water, seen from a jetty' },
+  { n: '04', title: 'Read at 2:03', line: 'Her husband went for a run at 6. His phone says he never left home.', alt: 'An empty, unmade bed in lamp light' },
 ]
 
-const proFeatures = ['Every case', 'Unlimited case hints', 'Hard mode', 'The Daily Quick Case archive']
+const StoreButton = () => (
+  <a className={styles.cta} href={LASTSEEN_APP_STORE_URL} target="_blank" rel="noopener noreferrer" data-cursor="get">
+    Download on the App Store <span aria-hidden="true">&rarr;</span>
+  </a>
+)
 
-const plans = [
-  { name: 'Yearly', price: '$29.99', per: 'per year', note: 'Renews automatically until you cancel.' },
-  { name: 'Monthly', price: '$4.99', per: 'per month', note: 'Renews automatically until you cancel.' },
-  { name: 'Hint pack', price: '$0.99', per: 'one time', note: '10 case hints. Not a subscription.' },
-]
-
-const LastSeenPage: NextPage = () => {
+const DetectivePage: NextPage = () => {
   const root = useRef<HTMLDivElement>(null)
-  useTilt(root)
 
   useGSAP(
     () => {
@@ -48,191 +49,175 @@ const LastSeenPage: NextPage = () => {
       mm.add(MQ.motion, () => {
         gsap
           .timeline({ delay: 0.75 })
-          .from('[data-line]', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.09 })
-          .from('[data-hero-fade]', { y: 30, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }, '-=0.9')
+          .from('[data-line]', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.12 })
+          .from('[data-hero-fade]', { y: 24, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }, '-=0.9')
+          .from('[data-hero-art]', { y: 60, autoAlpha: 0, duration: 1.4, ease: 'expo.out' }, 0.1)
+        gsap.to('[data-hero-art] img', {
+          yPercent: -6,
+          ease: 'none',
+          scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true },
+        })
       })
     },
     { scope: root }
   )
 
   return (
-    <div className={styles.container} ref={root}>
+    <div className={styles.container} style={{ '--serif': serif.style.fontFamily } as React.CSSProperties} ref={root}>
       <Head>
-        <title>Detective Chat | puchka</title>
+        <title>Detective Chat: Murder Mystery | puchka</title>
         <meta
           name="description"
-          content="Detective Chat is a murder-mystery game told as a text chat. Solve each case with hands-on logic puzzles. A free Daily Quick Case every day, and Detective Chat Pro for every case. Pricing, support, privacy and terms."
+          content="A murder mystery told as a text chat. Read the messages, solve the clues with brain teasers and logic puzzles, and name the killer. For iPhone."
         />
-        <meta name="theme-color" content="#0a0a0c" />
+        <meta name="theme-color" content="#15110e" />
+        <meta name="apple-itunes-app" content="app-id=6838623537" />
+        <link rel="canonical" href="https://puchka.in/lastseen" />
+        <meta property="og:title" content="Detective Chat: Murder Mystery" />
+        <meta property="og:description" content="A stranger texts you at 2 AM. Every text is a clue. Every clue is a puzzle." />
+        <meta property="og:url" content="https://puchka.in/lastseen" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://puchka.in/detective/og.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://puchka.in/detective/og.jpg" />
       </Head>
 
       <nav className={styles.nav} aria-label="Detective Chat">
         <Link href="/" className={styles.back}>
           <span aria-hidden="true">&larr;</span> puchka
         </Link>
-        <span className={styles.navMark} aria-hidden="true">DETECTIVE CHAT</span>
-        {LASTSEEN_IS_LIVE ? (
-          <a
-            className={`${styles.soon} ${styles.storeLink}`}
-            href={LASTSEEN_APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="get"
-          >
-            <span className={styles.dot} aria-hidden="true" />
-            Download on the App Store
-          </a>
-        ) : (
-          <span className={styles.soon}>
-            <span className={styles.dot} aria-hidden="true" />
-            Coming soon to the App Store
-          </span>
-        )}
+        <a className={styles.navStore} href={LASTSEEN_APP_STORE_URL} target="_blank" rel="noopener noreferrer" data-cursor="get">
+          App Store
+        </a>
       </nav>
 
       <main>
-        {/* ---------- Hero ---------- */}
-        <section className={styles.hero}>
-          <div className={styles.heroGrid}>
-            <div>
-              <h1 className={styles.title}>
-                <span className="sr-only">Detective Chat. A murder mystery in your messages.</span>
-                <span aria-hidden="true">
-                  <span className={styles.lineMask}><span data-line>Last</span></span>
-                  <span className={styles.lineMask}><span data-line className={styles.hot}>seen</span></span>
-                  <span className={styles.lineMask}><span data-line>at <span className={styles.cool}>11:02.</span></span></span>
-                </span>
-              </h1>
-              <p className={styles.lede} data-hero-fade>
-                A murder mystery told as a text chat. A stranger asks for your help, and every clue is a logic puzzle you
-                solve with your hands.
-              </p>
-              <p className={styles.heroNote} data-hero-fade>
-                Free to download &middot; Free Daily Quick Case &middot; iPhone
-              </p>
+        <section className={styles.hero} data-hero>
+          <div className={styles.heroCopy}>
+            <p className={styles.kicker} data-hero-fade>Detective Chat</p>
+            <h1 className={styles.title}>
+              <span className="sr-only">Murder mystery</span>
+              <span className={styles.mask} aria-hidden="true"><span className={styles.caps} data-line>Murder</span></span>
+              <span className={styles.mask} aria-hidden="true"><em data-line>mystery</em></span>
+            </h1>
+            <p className={styles.lede} data-hero-fade>
+              A stranger texts you at 2 AM. Her brother is dead, and the police call it an accident. Read the messages,
+              solve the clues, name the killer.
+            </p>
+            <div data-hero-fade>
+              <StoreButton />
             </div>
+          </div>
+          <div className={styles.heroArt} data-hero-art>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/detective/chat.webp" alt="A phone at 2:14 AM with two messages from an unknown number, in front of a wall of case photos" width={1000} height={1642} />
           </div>
         </section>
 
-        {/* ---------- How it works ---------- */}
-        <section className={styles.section} aria-labelledby="how-title">
-          <h2 id="how-title" className={styles.h2} data-reveal>How it works</h2>
-          <ol className={styles.steps}>
-            {steps.map((s, i) => (
-              <li className={styles.step} key={s.title} data-reveal style={order(i)}>
-                <span className={styles.num}>0{i + 1}</span>
-                <div>
-                  <strong>{s.title}</strong>
-                  <span>{s.text}</span>
+        <section className={styles.split} aria-labelledby="puzzles-title">
+          <div className={styles.art} data-reveal>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/detective/puzzles.webp" alt="Three phones with a lock pattern, an alibi clock and a spot-the-change puzzle" width={1000} height={1597} loading="lazy" />
+          </div>
+          <div className={styles.copy}>
+            <h2 id="puzzles-title" className={styles.h2} data-reveal>
+              <span className={styles.caps}>Brain</span> <em>teasers</em>
+            </h2>
+            <p className={styles.body} data-reveal>
+              Every text is a clue, and every clue is a puzzle. You work the evidence with your own hands.
+            </p>
+            <ul className={styles.list} data-reveal>
+              {puzzles.map((p) => <li key={p}>{p}</li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section className={styles.section} aria-labelledby="cases-title">
+          <h2 id="cases-title" className={`${styles.h2} ${styles.center}`} data-reveal>
+            <span className={styles.caps}>The case</span> <em>files</em>
+          </h2>
+          <ol className={styles.cases}>
+            {cases.map((c) => (
+              <li key={c.n} className={styles.case} data-reveal>
+                <div className={styles.print}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/detective/case-${c.n}.webp`} alt={c.alt} width={800} height={583} loading="lazy" />
                 </div>
+                <p className={styles.caseNo}>Case {c.n}</p>
+                <h3>{c.title}</h3>
+                <p>{c.line}</p>
               </li>
             ))}
           </ol>
+          <p className={styles.note} data-reveal>More cases are coming.</p>
         </section>
 
-        {/* ---------- Free ---------- */}
-        <section className={styles.section} aria-labelledby="free-title">
-          <h2 id="free-title" className={styles.h2} data-reveal>Free to play</h2>
-          <div className={styles.pricing}>
-            <div className={styles.pro} data-reveal data-glow>
-              <h3>Free</h3>
-              <ul>
-                {free.map((f) => <li key={f}>{f}</li>)}
-              </ul>
+        <section className={styles.section} aria-labelledby="daily-title">
+          <h2 id="daily-title" className={`${styles.h2} ${styles.center}`} data-reveal>
+            <span className={styles.caps}>New</span> <em>every day</em>
+          </h2>
+          <div className={styles.daily}>
+            <article className={styles.card} data-reveal>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/detective/quick-case.webp" alt="A Quick Case on a phone, next to a clock and a calendar" width={900} height={1159} loading="lazy" />
+              <div>
+                <h3>The Quick Case</h3>
+                <p>Three short whodunits a day: easy, medium and hard. Everyone gets the same ones, so you can race a friend.</p>
+              </div>
+            </article>
+            <article className={styles.card} data-reveal>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/detective/puzzle-gym.webp" alt="The Training Room on two phones, with a brass dumbbell" width={900} height={1159} loading="lazy" />
+              <div>
+                <h3>The puzzle gym</h3>
+                <p>Three short drills a day: sudoku, number sequences, turning patterns and quick math.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section className={styles.split} aria-labelledby="killer-title">
+          <div className={styles.copy}>
+            <h2 id="killer-title" className={styles.h2} data-reveal>
+              <span className={styles.caps}>Name</span> <em className={styles.red}>the killer</em>
+            </h2>
+            <p className={styles.body} data-reveal>Weigh the evidence. Make the call. Then see if you were right.</p>
+            <div data-reveal>
+              <StoreButton />
             </div>
           </div>
-          <p className={styles.body} data-reveal>
-            The Daily Quick Case is a short whodunit with a new puzzle every day. Every player gets the same case on
-            the same date.
-          </p>
+          <div className={styles.art} data-reveal>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/detective/board.webp" alt="The evidence board on a phone, in front of four dark portraits joined by red string" width={1000} height={1597} loading="lazy" />
+          </div>
         </section>
 
-        {/* ---------- Pricing ---------- */}
-        <section className={styles.section} aria-labelledby="pricing-title">
-          <h2 id="pricing-title" className={styles.h2} data-reveal>Detective Chat Pro</h2>
-          <p className={styles.body} data-reveal>
-            The prices below are US prices. Prices may vary by country, and the App Store shows the price in your local
-            currency before you buy. There is no free trial: Case 01 is free to play in full.
-          </p>
-          <div className={styles.pricing}>
-            <div className={styles.pro} data-reveal data-glow>
-              <h3>Pro unlocks</h3>
-              <ul>
-                {proFeatures.map((f) => <li key={f}>{f}</li>)}
-              </ul>
+        <section className={styles.help} aria-labelledby="help-title">
+          <h2 id="help-title" className={styles.h2Small} data-reveal>Help and privacy</h2>
+          <dl>
+            <div>
+              <dt>Questions</dt>
+              <dd>
+                Email <a href={`mailto:${LASTSEEN_SUPPORT_EMAIL}`}>{LASTSEEN_SUPPORT_EMAIL}</a>.
+              </dd>
             </div>
-            <ul className={styles.plans}>
-              {plans.map((pl, i) => (
-                <li
-                  className={`${styles.plan} ${i === 0 ? styles.planFeatured : ''}`}
-                  key={pl.name}
-                  data-reveal
-                  data-tilt
-                  data-glow
-                  style={order(i)}
-                >
-                  <strong>{pl.name}</strong>
-                  <div className={styles.price}>{pl.price}<small>{pl.per}</small></div>
-                  <span className={styles.planNote}>{pl.note}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p className={styles.fine} data-reveal>
-            Payment is charged to your Apple Account. A subscription renews automatically unless you cancel at
-            least 24 hours before the end of the current period. Manage or cancel it in Settings &rsaquo; Apple
-            Account &rsaquo; Subscriptions. See the <Link className={`${styles.link} u-link`} href={LASTSEEN_TERMS_PATH}>Terms of Use</Link>.
-          </p>
-        </section>
-
-        {/* ---------- Privacy ---------- */}
-        <section className={styles.section} aria-labelledby="data-title">
-          <h2 id="data-title" className={styles.h2} data-reveal>Your progress stays on your iPhone</h2>
-          <p className={styles.body} data-reveal>
-            No account, no sign-in, no ads, no tracking. Your detective name never leaves your phone. The app sends
-            anonymous usage counts (like which puzzles people solve) to TelemetryDeck, and checks purchases with
-            RevenueCat. The <Link className={`${styles.link} u-link`} href={LASTSEEN_PRIVACY_PATH}>Privacy Policy</Link> lists
-            exactly what they get.
-          </p>
-        </section>
-
-        {/* ---------- Support ---------- */}
-        <section className={styles.section} aria-labelledby="support-title">
-          <h2 id="support-title" className={styles.h2} data-reveal>Support</h2>
-          <p className={styles.body}>
-            Questions or feedback? Email{' '}
-            <a className={`${styles.link} u-link`} href={`mailto:${LASTSEEN_SUPPORT_EMAIL}`}>{LASTSEEN_SUPPORT_EMAIL}</a>.
-          </p>
-          <p className={styles.body}>
-            <strong>Manage or cancel a subscription:</strong> Settings &rsaquo; Apple Account &rsaquo; Subscriptions.
-          </p>
-          <p className={styles.body}>
-            <strong>Restore a purchase:</strong> Detective Chat &rsaquo; Settings &rsaquo; Restore Purchases.
-          </p>
-
-          <div className={styles.rows}>
-            <Link className={styles.row} href={LASTSEEN_PRIVACY_PATH} data-cursor="read">
-              <span>Privacy Policy</span>
-              <span aria-hidden="true">&rarr;</span>
-            </Link>
-            <Link className={styles.row} href={LASTSEEN_TERMS_PATH} data-cursor="read">
-              <span>Terms of Use</span>
-              <span aria-hidden="true">&rarr;</span>
-            </Link>
-          </div>
-        </section>
-
-        {/* ---------- Outro ---------- */}
-        <section className={styles.outro} aria-label="Detective Chat">
-          <p className={styles.outroWord} aria-hidden="true">
-            <span className={styles.hot}>WHO</span> <span className={styles.arrow}>→</span>{' '}
-            <span className={styles.cool}>DID IT?</span>
-          </p>
-          <Magnetic>
-            <a className={styles.cta} href={`mailto:${LASTSEEN_SUPPORT_EMAIL}`} data-cursor="mail">
-              Say hi to the team <span aria-hidden="true">&rarr;</span>
-            </a>
-          </Magnetic>
+            <div>
+              <dt>Your data</dt>
+              <dd>
+                No account, no ads, no tracking. Your detective name stays on your iPhone. The{' '}
+                <Link href={LASTSEEN_PRIVACY_PATH}>Privacy Policy</Link> lists the anonymous data the app sends.
+              </dd>
+            </div>
+            <div>
+              <dt>Purchases</dt>
+              <dd>
+                New iPhone? In the app, open Settings and tap Restore Purchases. To cancel a subscription, open iPhone
+                Settings, your name, then Subscriptions. See the <Link href={LASTSEEN_TERMS_PATH}>Terms of Use</Link>.
+              </dd>
+            </div>
+          </dl>
         </section>
       </main>
 
@@ -241,4 +226,4 @@ const LastSeenPage: NextPage = () => {
   )
 }
 
-export default LastSeenPage
+export default DetectivePage

@@ -9,7 +9,7 @@ const Page: NextPage = () => (
   <LegalPage
     doc={lastseenTerms}
     app={app}
-    description="Detective Chat Terms of Use: the game is fiction, how Detective Chat Pro subscriptions and hint packs work, and Apple's standard EULA."
+    description="Detective Chat Terms of Use: the game is fiction, how subscriptions and hint packs work, and Apple's standard EULA."
   />
 )
 

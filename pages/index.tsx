@@ -382,6 +382,7 @@ const Home: NextPage = () => {
           <div>
             <h3>Products</h3>
             <Link href="/flip">Flip</Link>
+            <Link href="/lastseen">Detective Chat</Link>
             <a href={FLEET_URL}>Fleet</a>
             <a href={VICES_URL}>no vices</a>
           </div>
@@ -394,6 +395,8 @@ const Home: NextPage = () => {
             <h3>Legal</h3>
             <Link href="/flip/privacy">Flip Privacy Policy</Link>
             <Link href="/flip/terms">Flip Terms of Use</Link>
+            <Link href="/lastseen/privacy">Detective Chat Privacy Policy</Link>
+            <Link href="/lastseen/terms">Detective Chat Terms of Use</Link>
           </div>
         </div>
         <p className={styles.wordmark} data-wordmark data-pf-word="puchka" aria-hidden="true">
